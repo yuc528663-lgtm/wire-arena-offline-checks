@@ -2,7 +2,7 @@
 from __future__ import annotations
 from collections import defaultdict
 from datetime import datetime
-from decimal import Decimal
+from decimal import Decimal, DecimalException
 from itertools import chain
 import argparse
 import csv
@@ -92,9 +92,14 @@ def inspect_sensor(stream, cfg):
             issues.append(issue(row,"INVALID_TIMESTAMP","Use a valid UTC second with suffix Z"))
         if rule is None:
             issues.append(issue(row,"UNKNOWN_SENSOR","Sensor has no policy"))
-        if not NUMBER.fullmatch(value):
+        try:
+            reading = Decimal(value) if NUMBER.fullmatch(value) else None
+        except (DecimalException, ValueError, OverflowError):
+            # The exponent can exceed Decimal's platform range even for valid syntax.
+            reading = None
+        if reading is None or not reading.is_finite():
             issues.append(issue(row,"INVALID_VALUE","Expected a finite decimal reading"))
-        elif rule and not rule["min"] <= Decimal(value) <= rule["max"]:
+        elif rule and not rule["min"] <= reading <= rule["max"]:
             issues.append(issue(row,"OUT_OF_RANGE","Value outside inclusive policy bounds"))
         if rule and rule["unit"] != unit:
             issues.append(issue(row,"UNIT_MISMATCH","Reading unit differs from policy"))

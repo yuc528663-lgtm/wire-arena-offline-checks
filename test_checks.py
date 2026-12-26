@@ -86,6 +86,14 @@ class Sensors(unittest.TestCase):
         for v in ["inf","Nan","-Infinity","1_500","2 mV","","---","0x21"]:
             self.assertEqual(codes(run_sensor(f"2025-02-01T01:00:00Z,A,{v},mV,GOOD")),[(2,"INVALID_VALUE")])
 
+    def test_exponent_overflow_is_local_to_row(self):
+        for exponent in ("999999999999999999999","-999999999999999999999"):
+            with self.subTest(exponent=exponent):
+                r=run_sensor(f"2025-02-01T01:00:00Z,A,1e{exponent},mV,GOOD\n"
+                             "2025-02-01T01:00:01Z,A,2,mV,GOOD\n")
+                self.assertEqual(r["row_count"],2)
+                self.assertEqual(codes(r),[(2,"INVALID_VALUE"),(3,"OUT_OF_RANGE")])
+
     def test_policy(self):
         for data in ["{}","[]",'{"A":{}}',RULES.replace("60","-1"), RULES.replace("60","true"),
                      RULES.replace("-1.75","2"),RULES.replace("-1.75","NaN"),RULES.replace('"B"', '"A"')]:
