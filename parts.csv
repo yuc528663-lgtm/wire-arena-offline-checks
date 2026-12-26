@@ -1,0 +1,6 @@
+MPN,Manufacturer,Quantity,Reference Designators,Type
+A33,"Studio, North",1,U2,LDO
+,Parts,3,"C1,C2,C3",MLCC
+RS-200,Parts,2,R1 R2,Resistor
+RS-200,Parts,3,R2 R5 R6,Resistor
+KQD44,,0,J5,Plug

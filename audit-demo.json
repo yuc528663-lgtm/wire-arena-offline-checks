@@ -1,0 +1,8 @@
+{"cases":[
+  {"case_id":"alpha","rows":[{"mpn":"A","refs":"R1, R2","quantity":2}]},
+  {"case_id":"beta","rows":[{"mpn":"   ","refs":"R3","quantity":1}]},
+  {"case_id":"gamma","rows":[{"mpn":"A","refs":"R4","quantity":0}]},
+  {"case_id":"delta","rows":[{"mpn":"B","refs":"L1","quantity":2}]},
+  {"case_id":"epsilon","rows":[{"mpn":"B","refs":"U1","quantity":1},{"mpn":"C","refs":"U1","quantity":1}]},
+  {"case_id":"zeta","rows":[{"mpn":"Q","refs":"  ,  ","quantity":1}]}
+]}

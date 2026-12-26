@@ -1,0 +1,1 @@
+{"benchmark_answers":[{"case_id":"alpha","issues":[]},{"case_id":"beta","issues":["missing_mpn"]},{"case_id":"gamma","issues":["invalid_quantity","quantity_mismatch"]},{"case_id":"delta","issues":["quantity_mismatch"]},{"case_id":"epsilon","issues":["duplicate_reference"]},{"case_id":"zeta","issues":["missing_reference","quantity_mismatch"]}]}

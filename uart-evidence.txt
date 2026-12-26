@@ -1,0 +1,11 @@
+Icarus Verilog version 13.0 (stable) (v13_0)
+Icarus Verilog runtime version 13.0 (stable) (v13_0)
+PASS corner bytes at 1, 7, 13, 19 ns offsets
+PASS 768 consecutive frames, baud factors 1, 1.02, 0.98
+PASS stop-bit error, held-low line and recovery
+PASS reset mid-frame, no stale byte, next frame valid
+PASS idle glitches below half a bit and recovery
+PASS valid=775 framing_errors=1 transactions=776
+uart.sv:160: $finish called at 67835416782 (1ps)
+FATAL: uart.sv:93: Expected ff, received 00 (event 1)
+PASS deliberate scoreboard mismatch produced exit 1
